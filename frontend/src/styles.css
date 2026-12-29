@@ -1,0 +1,200 @@
+:root {
+  --orange: #ff6200;
+  --ink: #1a1a1a;
+  --muted: #6b6560;
+  --line: #ece8e5;
+  --bg: #f7f5f3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+header {
+  background: var(--orange);
+  color: #fff;
+  padding: 40px 0 72px;
+}
+
+header div,
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+header div { padding: 0 16px; }
+
+h1 { margin: 0; font-size: 1.75rem; }
+header p { margin: 8px 0 0; }
+h2 { font-size: 1rem; margin: 32px 0 12px; }
+
+main { padding: 0 16px 48px; }
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: -40px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input,
+button {
+  font: inherit;
+  height: 44px;
+  border-radius: 8px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #d6d0cb;
+  color: var(--ink);
+}
+
+button {
+  padding: 0 28px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #000; }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.message { margin-top: 48px; text-align: center; color: var(--muted); }
+.error { color: #b42318; }
+
+.cards {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.3fr;
+  gap: 12px;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.card span { font-size: 0.85rem; color: var(--muted); }
+.card strong { font-size: 1.5rem; }
+.card:first-child { border-top: 4px solid var(--orange); }
+
+app-tool-table,
+app-event-list {
+  display: block;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th,
+td {
+  padding: 14px 20px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+th { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+
+.tool { text-transform: capitalize; font-weight: 600; }
+
+.tool::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+@media (max-width: 600px) {
+  form,
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* Interações e animações */
+h2 small { margin-left: 8px; font-weight: 400; color: var(--muted); }
+
+.results { animation: appear 0.4s ease-out; }
+.bar span { display: block; height: 100%; background: var(--orange); animation: grow 0.8s ease-out; }
+.bar { width: 140px; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--line); overflow: hidden; }
+
+.card { transition: transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.08); }
+
+tbody tr { transition: background 0.2s; }
+tbody tr:hover { background: #fff6f0; }
+app-tool-table tbody tr { cursor: pointer; }
+tr.selected { background: #ffede0; }
+
+button.link {
+  height: auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-transform: capitalize;
+}
+button.link:hover { background: none; }
+
+button.chip {
+  height: 32px;
+  margin-bottom: 12px;
+  padding: 0 14px;
+  border-radius: 16px;
+  text-transform: capitalize;
+}
+
+.spinner {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 12px;
+  border: 3px solid var(--line);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } }
+@keyframes grow { from { width: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

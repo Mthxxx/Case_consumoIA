@@ -1,0 +1,65 @@
+<header>
+  <div>
+    <h1>Consumo de ferramentas de IA</h1>
+    <p>Acompanhe o uso de Devin, Copilot e Bedrock por developer.</p>
+  </div>
+</header>
+
+<main>
+  <form (ngSubmit)="search()">
+    <label>
+      ID do developer
+      <input name="developerId" [(ngModel)]="developerId" placeholder="dev-123" required />
+    </label>
+    <label>
+      Mês
+      <input type="month" name="month" [(ngModel)]="month" required />
+    </label>
+    <button type="submit" [disabled]="state() === 'loading'">Consultar</button>
+  </form>
+
+  @switch (state()) {
+    @case ('idle') {
+      <p class="message">Informe o ID de um developer para ver o consumo.</p>
+    }
+    @case ('loading') {
+      <p class="message" role="status">
+        <span class="spinner"></span>
+        Carregando...
+      </p>
+    }
+    @case ('error') {
+      <p class="message error" role="alert">
+        Não foi possível consultar. Confira o mês (AAAA-MM) e se a API está no ar, e tente de novo.
+      </p>
+    }
+    @case ('empty') {
+      <p class="message">Nenhum evento encontrado para esse developer.</p>
+    }
+    @case ('ready') {
+      <div class="results">
+      @if (summary(); as data) {
+        <h2>Resumo de {{ data.developer_id }} em {{ data.month }}</h2>
+        <app-summary-cards [summary]="data" />
+
+        @if (data.total_events > 0) {
+          <h2>Por ferramenta <small>clique para filtrar os eventos</small></h2>
+          <app-tool-table [summary]="data" [selected]="selected()" (picked)="toggle($event)" />
+        } @else {
+          <p class="message">Sem consumo neste mês.</p>
+        }
+      }
+
+      <h2>Eventos mais recentes (todos os meses)</h2>
+      @if (selected(); as tool) {
+        <button type="button" class="chip" (click)="toggle(tool)">Filtro: {{ tool }} ✕</button>
+      }
+      @if (visibleEvents().length) {
+        <app-event-list [events]="visibleEvents()" />
+      } @else {
+        <p class="message">Nenhum evento recente dessa ferramenta.</p>
+      }
+      </div>
+    }
+  }
+</main>
